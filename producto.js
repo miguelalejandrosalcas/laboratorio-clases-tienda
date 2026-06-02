@@ -10,23 +10,30 @@ class Producto {
     }
     aplicarDescuento(porcentaje) {
         this.porcentaje = porcentaje;
-        let descuento = this.precio - (this.precio * this.porcentaje) / 100;
-        return descuento;
+        let descuento = 0;
+        let descuentoFinal;
+        if (this.porcentaje > 0) {
+            let descuento = (this.precio * this.porcentaje) / 100;
+            let descuentoFinal = this.precio - descuento;
+            return descuentoFinal;
+        }
+        else {
+            return descuento;
+        }
     }
     resumen() {
         return `
             Nombre producto:   ${this.nombre}
             Categoria:         ${this.categoria}
-            Precio:          $ ${this.precio}
-        `;
+            Precio:          $ ${this.precio}`;
     }
     tarjeta() {
         return `
-            Nombre producto:   ${this.nombre}
-            Categoria:         ${this.categoria}
-            Precio:          $ ${this.precio}
+            ${this.resumen()}
             (IVA):             19%  
             Precio (IVA):    $ ${this.calcularTotal()}
+            Descuento:       $ ${this.aplicarDescuento()}
+            Total:           $ ${this.calcularTotal() - this.aplicarDescuento()}
         `;
     }
 }
@@ -37,7 +44,7 @@ class ProductoDigital extends Producto {
         this.licencia = licencia;
     }
     calcularTotal() {
-        super.calcularTotal();
+        let compraTotal = super.calcularTotal();
 
         return compraTotal;
     }
@@ -49,5 +56,11 @@ class ProductoDigital extends Producto {
         `;
     }
 }
+
+const prod = new ProductoDigital("Tablet", 40000, "tech")
+console.log(prod.calcularTotal())
+const prod1 = new Producto("Barra de sonido", 3000000, "Tech")
+console.log(prod1.aplicarDescuento(20))
+console.log(prod1.tarjeta())
 
 export { Producto, ProductoDigital }

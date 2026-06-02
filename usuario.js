@@ -40,20 +40,11 @@ class UsuarioVIP extends Usuario{
             Beneficios por tener membresía
             - Membresía: ${this.membresia}
             - Atención preferencial 24/7.
-            - asdasdasdasd
-            - asdadwdasdw
-            - asdwad
+            - Soporte Técnico.
+            - Descuentos adicionales.
+            - Servicio a domicilio.
         `;
     }
 }
-
-const userVip1 = new UsuarioVIP("Lizeth", "liz@gmail.com", "Golden");
-// const userVip2 = new UsuarioVIP("Miguel", "mig@gmail.com", "Platinum");
-
-
-// console.log(userVip1);
-
-console.log(userVip1.saludo());
-// console.log(userVip1.desactivar());
 
 export { Usuario, UsuarioVIP}
